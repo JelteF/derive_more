@@ -1947,6 +1947,33 @@ mod enums {
             "VARIANT-ONE",
             "TWO"
         );
+
+        #[test]
+        fn digits_stay_with_preceding_word() {
+            #[derive(Display)]
+            #[display(rename_all = "kebab-case")]
+            enum Model {
+                ThisX300a,
+                ThatYz2000,
+                V1,
+                Version2Beta,
+            }
+
+            assert_eq!(Model::ThisX300a.to_string(), "this-x300a");
+            assert_eq!(Model::ThatYz2000.to_string(), "that-yz2000");
+            assert_eq!(Model::V1.to_string(), "v1");
+            assert_eq!(Model::Version2Beta.to_string(), "version2-beta");
+
+            #[derive(Display)]
+            #[display(rename_all = "snake_case")]
+            enum Snake {
+                ThisX300a,
+                V1,
+            }
+
+            assert_eq!(Snake::ThisX300a.to_string(), "this_x300a");
+            assert_eq!(Snake::V1.to_string(), "v1");
+        }
     }
 }
 
