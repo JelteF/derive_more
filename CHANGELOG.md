@@ -14,6 +14,11 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ### Fixed
 
+- `rename_all` casing no longer treats digits as separate words, matching
+  serde: `ThisX300a` in kebab-case is now `this-x300a` instead of
+  `this-x-300-a`, and `V1` is `v1` instead of `v-1`.
+  ([#568](https://github.com/JelteF/derive_more/issues/568))
+
 - Mistakenly generated code for `owned` type in `TryInto`, `Unwrap` and `TryUnwrap`
   derives when it shouldn't be there (`ref`/`ref_mut` specified without `owned`).
   ([#531](https://github.com/JelteF/derive_more/pull/531))
