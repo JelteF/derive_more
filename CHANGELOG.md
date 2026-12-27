@@ -17,6 +17,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 - Mistakenly generated code for `owned` type in `TryInto`, `Unwrap` and `TryUnwrap`
   derives when it shouldn't be there (`ref`/`ref_mut` specified without `owned`).
   ([#531](https://github.com/JelteF/derive_more/pull/531))
+- `rename_all` in `Display` and `FromStr` derives treating digits as word
+  boundaries, e.g. `V1` becoming `v-1` instead of `v1` with `kebab-case`.
 
 ## 2.1.1 - 2025-12-22
 
