@@ -934,6 +934,29 @@ mod enums {
                     "VARIANT-ONE",
                     "TWO"
                 );
+
+                #[test]
+                fn digits_do_not_start_a_new_word() {
+                    #[derive(Debug, PartialEq, Eq, FromStr)]
+                    #[from_str(rename_all = "kebab-case")]
+                    enum Enum {
+                        V1,
+                        ThisX300a,
+                        ThatYz2000,
+                        Version2Beta,
+                    }
+
+                    assert_eq!("v1".parse::<Enum>().unwrap(), Enum::V1);
+                    assert_eq!("this-x300a".parse::<Enum>().unwrap(), Enum::ThisX300a);
+                    assert_eq!(
+                        "that-yz2000".parse::<Enum>().unwrap(),
+                        Enum::ThatYz2000
+                    );
+                    assert_eq!(
+                        "version2-beta".parse::<Enum>().unwrap(),
+                        Enum::Version2Beta
+                    );
+                }
             }
         }
 

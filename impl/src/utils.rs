@@ -2357,7 +2357,17 @@ pub(crate) mod attr {
                     Self::Kebab => convert_case::Case::Kebab,
                     Self::ScreamingKebab => convert_case::Case::UpperKebab,
                 };
-                name.to_case(case)
+                // Digits don't start a new word: `V1` is `v1`, not `v-1`, and
+                // `ThisX300a` is `this-x300a`, not `this-x-300-a` (matching
+                // `serde`'s `rename_all`). An uppercase letter after digits
+                // still starts a new word, e.g. `Version2Beta` is
+                // `version2-beta`, so `DigitUpper` is kept.
+                name.remove_boundaries(&[
+                    convert_case::Boundary::LowerDigit,
+                    convert_case::Boundary::UpperDigit,
+                    convert_case::Boundary::DigitLower,
+                ])
+                .to_case(case)
             }
         }
 
