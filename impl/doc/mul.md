@@ -1,7 +1,14 @@
-# What `#[derive(Mul)]` generates
+# What the `Mul`-like derives generate
 
-> **NOTE**: `Div`, `Rem`, `Shr` and `Shl` derives are fully equivalent
->           to the `Mul` derive described below.
+`Mul`, `Div`, `Rem`, `Shr` and `Shl` are provided by the `mul` Cargo feature.
+Each trait must be derived explicitly; deriving `Mul` does not derive the
+others.
+
+The examples below use `Mul` and its `mul` method and helper attribute. For
+another derive, substitute the corresponding trait and method/helper attribute:
+`Div`/`div`, `Rem`/`rem`, `Shr`/`shr` or `Shl`/`shl`. For example,
+`#[derive(Div)]` with `#[div(forward)]` selects the structural implementation,
+just as `#[derive(Mul)]` with `#[mul(forward)]` does.
 
 In contrast with deriving `Add`, there are two ways to derive `Mul`: scalar and structural.
 
