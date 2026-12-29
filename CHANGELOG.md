@@ -14,6 +14,9 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ### Fixed
 
+- Clarify which traits and helper attributes the shared `Mul`-like derive
+  documentation describes. ([#418](https://github.com/JelteF/derive_more/issues/418))
+
 - Mistakenly generated code for `owned` type in `TryInto`, `Unwrap` and `TryUnwrap`
   derives when it shouldn't be there (`ref`/`ref_mut` specified without `owned`).
   ([#531](https://github.com/JelteF/derive_more/pull/531))
